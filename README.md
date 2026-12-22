@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="RELEASE_NOTES.md"><strong>📦 v1.0.4 发布说明</strong></a> ·
-  <a href="docs/index.html"><strong>📖 图文使用说明书</strong></a> ·
+  <a href="https://zztxing.github.io/Orbix/"><strong>🌐 在线图文使用说明书</strong></a> ·
   <a href="USER_GUIDE.md">使用说明</a> ·
   <a href="DEVELOPMENT.md">开发文档</a>
 </p>
@@ -82,7 +82,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run-dev.ps1
 ## 文档导航
 
 - [发布说明（RELEASE_NOTES.md）](RELEASE_NOTES.md) — v1.0.4 版本亮点、界面截图导览、安装与上手步骤、常见问题与校验信息
-- [图文使用说明书（docs/index.html）](docs/index.html) — 单文件 HTML 图文手册，可直接用浏览器打开或启用 GitHub Pages 在线浏览
+- [图文使用说明书（docs/index.html）](docs/index.html) — 单文件 HTML 图文手册，可在仓库内查看，或访问在线版 <https://zztxing.github.io/Orbix/>
 - [使用说明（USER_GUIDE.md）](USER_GUIDE.md) — 安装步骤、交互手势、功能详解与常见问题
 - [开发文档（DEVELOPMENT.md）](DEVELOPMENT.md) — 架构设计、核心 Win32 实现、打包与验收清单
 

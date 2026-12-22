@@ -17,7 +17,7 @@
 | **技术栈** | .NET 8 · WPF · Win32 / Shell COM / OLE（零外部 NuGet 依赖） |
 | **安装包** | `Orbix-Setup-1.0.4.exe`（约 64.9 MB） |
 | **数据与隐私** | 全程离线，不联网、无账号、无遥测，配置与缓存全部保存在本机 |
-| **配套文档** | [图文使用说明书（HTML）](docs/index.html) · [使用说明](USER_GUIDE.md) · [开发文档](DEVELOPMENT.md) |
+| **配套文档** | [在线图文使用说明书](https://zztxing.github.io/Orbix/)（源文件 [docs/index.html](docs/index.html)） · [使用说明](USER_GUIDE.md) · [开发文档](DEVELOPMENT.md) |
 
 ---
 
@@ -384,7 +384,7 @@ certutil -hashfile .\Orbix-Setup-1.0.4.exe SHA256
 | 文档 | 路径 | 内容 |
 |---|---|---|
 | **发布说明** | [`RELEASE_NOTES.md`](RELEASE_NOTES.md) | 本文件：版本亮点、截图导览、安装与操作步骤、FAQ、校验信息 |
-| **图文使用说明书** | [`docs/index.html`](docs/index.html) | 单文件 HTML 图文手册，直接用浏览器打开；支持作为 GitHub Pages 站点发布 |
+| **图文使用说明书** | [`docs/index.html`](docs/index.html) · [在线版](https://zztxing.github.io/Orbix/) | 单文件 HTML 图文手册，可直接用浏览器打开；已发布为 GitHub Pages 站点 |
 | **使用说明** | [`USER_GUIDE.md`](USER_GUIDE.md) | 系统要求、安装步骤、手势与界面区域、设置中心、常见问题 |
 | **开发文档** | [`DEVELOPMENT.md`](DEVELOPMENT.md) | 技术栈与约束、解决方案结构、关键技术方案与踩坑记录、构建发布、验收清单 |
 
