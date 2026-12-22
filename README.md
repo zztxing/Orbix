@@ -1,0 +1,128 @@
+<p align="center">
+  <img src="assets/Orbix.png" width="112" alt="Orbix Icon" />
+</p>
+
+<h1 align="center">Orbix</h1>
+
+<p align="center">
+  <strong>专为 2D / 3D 设计师打造的 Windows 本地离线液态玻璃悬浮工作台</strong><br />
+  macOS Sequoia 质感 · 原路径安全拖放 · 零云端依赖 · 极速窗口与文件切换
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.0.4-0A84FF?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-3B82F6?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?style=flat-square" alt=".NET 8" />
+  <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-30D158?style=flat-square" alt="Offline" />
+</p>
+
+<p align="center">
+  <a href="RELEASE_NOTES.md"><strong>📦 v1.0.4 发布说明</strong></a> ·
+  <a href="docs/index.html"><strong>📖 图文使用说明书</strong></a> ·
+  <a href="USER_GUIDE.md">使用说明</a> ·
+  <a href="DEVELOPMENT.md">开发文档</a>
+</p>
+
+---
+
+![Orbix v1.0.4 界面导览](assets/screenshots/00-overview-annotated.png)
+
+<p align="center"><sub>Windows 实机截图：顶部 4 按钮控制栏 · 左翼最近文件夹 · 中心悬浮球 · 右翼最近文件 · 底部高清应用 Dock</sub></p>
+
+> **仓库说明**：本仓库为 Orbix 的公开文档仓库，托管 v1.0.4 的发布说明、图文使用说明书、使用指南与开发文档。文中的构建命令需在 Orbix 源码包根目录执行。
+
+## 核心亮点
+
+- **液态玻璃 UI 与浅色背景自适应**：基于桌面背景实时抓取与高斯模糊（`Radius=48`），展开时自动采样桌面亮度，在白色网页 / 浅色桌面上动态加深黑曜石遮罩，保证文字与图标在任何背景下都清晰锐利。
+- **原路径安全拖放（P0）**：从「最近文件」直接拖拽素材到 **Blender / C4D / Photoshop / AE / PR** 时，严格输出原始磁盘绝对路径（`CF_HDROP` + `DragDropEffects.Copy`），绝不生成临时副本或缓存替换文件；清理缓存、退出或卸载绝不改动任何设计原件。
+- **中心悬浮球与永久置顶守护**：点击展开 / 收起、拖动自由定位、全局快捷键 `Alt + Space` 指针处唤出；内置单色冰蓝放射光波与液态扫光，并配备无焦距置顶守护，始终保持在普通窗口之上而不抢占键盘焦点。
+- **精细化文件夹管理**：左侧「最近文件夹」每行提供 **关闭此文件夹、固定到顶部、关闭保护、复制路径** 四枚按钮；顶部 4 按钮控制栏可一键关闭所有未保护文件夹（支持右键撤销恢复）、打开任务管理器、快速截屏与显示桌面。
+- **超流畅 Dock 应用栏**：原生高清图标提取（`PrivateExtractIconsW`），为 ChatGPT / Codex 等深色透明图标自动添加白色圆角底衬；零分配高斯波缩放动画，并强化 `AttachThreadInput` 前台唤醒以解决 Electron / Codex 类应用无法置前的问题。
+- **100% 本地离线与内置缓存**：零外部 NuGet 依赖、零服务器、零账号、零遥测。所有配置、快照备份与缓存均隔离保存在本机（安装版通过 `portable.flag` 内置 `data/` 与 `cache/`）。
+
+## 快速开始
+
+### 方式一：运行源码（开发 / 预览）
+
+确保本机已安装 [.NET 8 Desktop Runtime / SDK](https://dotnet.microsoft.com/download/dotnet/8.0)，在**源码包根目录**运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\run-dev.ps1
+```
+
+### 方式二：打包 Windows `.exe` 安装版
+
+- **轻量安装版（数 MB，适合已安装 .NET 8 的电脑）**：
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1
+  ```
+- **独立免环境版（压缩单运行时，约 65–80 MB 主程序）**：
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Standalone
+  ```
+- **免安装绿色便携版**：
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\build-portable.ps1
+  ```
+
+> 产物输出至 `dist\installer\` 并附带 `SHA256SUMS.txt` 校验文件。终端用户安装步骤见 [发布说明 · 安装与启动](RELEASE_NOTES.md#四安装与启动)。
+
+## 界面速览
+
+| 区域 | 位置 | 能做什么 |
+|---|---|---|
+| ① 顶部控制栏 | 顶部药丸 | 一键关闭未保护文件夹（带数量，右键撤销）/ 任务管理器 / 快速截屏 / 显示桌面 |
+| ② 左翼 · 最近文件夹 | 左侧卡片 | 每行 4 个按钮：单独关闭、置顶、关闭保护、复制路径 |
+| ③ 中心悬浮球 | 正中央 | 点击展开 / 收起，拖动记忆位置，右键打开设置中心 |
+| ④ 右翼 · 最近文件 | 右侧卡片 | 悬停 400ms 预览，拖入设计软件传递原路径，点击定位原文件 |
+| ⑤ 底部应用 Dock | 底部弧条 | 高清应用图标，高斯波悬停缩放，点击直接置前唤醒 |
+
+逐区说明与操作步骤见 **[v1.0.4 发布说明](RELEASE_NOTES.md)**，或直接打开 **[图文使用说明书（HTML 单页版）](docs/index.html)**。
+
+## 文档导航
+
+- [发布说明（RELEASE_NOTES.md）](RELEASE_NOTES.md) — v1.0.4 版本亮点、界面截图导览、安装与上手步骤、常见问题与校验信息
+- [图文使用说明书（docs/index.html）](docs/index.html) — 单文件 HTML 图文手册，可直接用浏览器打开或启用 GitHub Pages 在线浏览
+- [使用说明（USER_GUIDE.md）](USER_GUIDE.md) — 安装步骤、交互手势、功能详解与常见问题
+- [开发文档（DEVELOPMENT.md）](DEVELOPMENT.md) — 架构设计、核心 Win32 实现、打包与验收清单
+
+## 目录结构
+
+```text
+Orbix/                         # 本仓库（文档）
+├── README.md                  # 项目首页
+├── RELEASE_NOTES.md           # v1.0.4 发布说明（含截图与操作步骤）
+├── USER_GUIDE.md              # 使用说明
+├── DEVELOPMENT.md             # 开发文档
+├── docs/
+│   └── index.html             # 图文使用说明书（单文件 HTML）
+└── assets/
+    ├── Orbix.png              # 应用图标
+    └── screenshots/           # Windows 实机截图
+```
+
+源码工程结构（源码包内）：
+
+```text
+Orbix/
+├── Orbix.sln                  # .NET 8 解决方案（零外部 NuGet 依赖）
+├── src/
+│   ├── Orbix.Core/            # 数据模型、原路径安全校验、本地存储、分级搜索
+│   ├── Orbix.Win32/           # Win32 API、Explorer COM 管理、窗口唤醒、高清图标、背景模糊
+│   ├── Orbix.App/             # WPF 主界面、主题系统、预览窗、macOS 风格设置中心
+│   └── Orbix.Setup/           # macOS 风格图形化单文件安装器
+├── tests/
+│   └── Orbix.Tests/           # 核心逻辑自检测试
+└── scripts/
+    ├── run-dev.ps1            # 一键编译并启动开发版
+    ├── build-portable.ps1     # 打包免安装便携版
+    └── build-installer.ps1    # 打包 macOS 风格 .exe 安装版
+```
+
+## 隐私与安全承诺
+
+Orbix 全程离线运行，不收集任何使用数据或文件路径信息。关闭文件夹均通过 Windows `IShellWindows` COM 接口执行，**绝不结束 `explorer.exe` 进程**；卸载仅删除程序自身目录与快捷方式，**绝不触碰任何用户设计文件**。
+
+## 许可
+
+请根据你的开源计划在仓库根目录添加 `LICENSE` 文件（例如 MIT License）。
