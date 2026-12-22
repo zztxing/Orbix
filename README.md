@@ -29,7 +29,18 @@
 
 <p align="center"><sub>Windows 实机截图：顶部 4 按钮控制栏 · 左翼最近文件夹 · 中心悬浮球 · 右翼最近文件 · 底部高清应用 Dock</sub></p>
 
-> **仓库说明**：本仓库为 Orbix 的公开文档仓库，托管 v1.0.4 的发布说明、图文使用说明书、使用指南与开发文档。文中的构建命令需在 Orbix 源码包根目录执行。
+> **仓库说明**：本仓库为 Orbix 的公开文档仓库，托管 v1.0.4 的发布说明、图文使用说明书、使用指南与开发文档；安装包与源码包作为 [v1.0.4 Release 附件](https://github.com/zztxing/Orbix/releases/tag/v1.0.4) 提供下载。文中的构建命令需在 Orbix 源码包根目录执行。
+
+## 两种桌面形态（重要）
+
+**未点击时，桌面上只有一个安静隐藏的悬浮圆环**——不会铺开任何文件夹、最近文件或应用快捷方式，也不遮挡正在进行的创作。只有点击圆环（或按 `Alt + Space`）后，工作台才以液态玻璃形态展开，显示顶部控制栏、左翼最近文件夹、右翼最近文件与底部应用 Dock；鼠标移出边界或 3.5 秒无操作后，又会自动平滑收起回那一颗圆环。
+
+![Orbix 收起态与展开态对比](assets/screenshots/08-states-comparison.png)
+
+<p align="center"><sub>左：默认收起态（仅隐藏圆环 + 悬停提示） · 右：点击后展开的工作台</sub></p>
+
+- **收起态（默认）**：桌面零遮挡，只保留中心悬浮球；鼠标悬停时显示「点击展开/收起 · 拖动移动 · 右键设置」提示，见 [原始实机截图](assets/screenshots/07-collapsed-idle.png)。
+- **展开态（点击后）**：五个区域环绕悬浮球一次性呈现，支持悬停预览、原路径拖放、窗口保护与 Dock 应用切换，见 [界面导览](assets/screenshots/00-overview-annotated.png)。
 
 ## 核心亮点
 
@@ -85,6 +96,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run-dev.ps1
 - [图文使用说明书（docs/index.html）](docs/index.html) — 单文件 HTML 图文手册，可在仓库内查看，或访问在线版 <https://zztxing.github.io/Orbix/>
 - [使用说明（USER_GUIDE.md）](USER_GUIDE.md) — 安装步骤、交互手势、功能详解与常见问题
 - [开发文档（DEVELOPMENT.md）](DEVELOPMENT.md) — 架构设计、核心 Win32 实现、打包与验收清单
+- [v1.0.4 Release 下载](https://github.com/zztxing/Orbix/releases/tag/v1.0.4) — `Orbix-Setup-1.0.4.exe` 安装包与 `Orbix-v1.0.4-Windows-Source.zip` 源码包
 
 ## 目录结构
 
