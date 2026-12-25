@@ -21,7 +21,7 @@
   - `Storage/LocalConfigStore.cs`：支持安装/便携双模式（检测同目录 `portable.flag`），原子写入 + `.bak` 回退 + 快照备份；同时维护内置 `CacheDirectory`
 - **`src/Orbix.Win32`**（Windows 互操作层）
   - `NativeMethods.cs`：Win32 / DWM / User32 / Kernel32 声明
-  - `BackdropCaptureService.cs`：`Graphics.CopyFromScreen` 捕获桌面底层图像并供 GPU `BlurEffect` 渲染
+  - `BackdropCaptureService.cs`：旧版桌面抓屏采样服务；优化构建已改为固定深色 / 浅色背景模式，不再由主界面调用（保留文件以兼容旧配置）
   - `ExplorerWindowService.cs`：枚举、保护过滤、一键关闭、单窗口关闭（`CloseSingleFolderWindow`）与撤销栈
   - `RunningAppService.cs`：前台 MRU 记录、主窗口优选与跨线程强唤醒
   - `NativeIconProvider.cs`：`PrivateExtractIconsW` 高清图标提取 + `DetectDarkTransparentIcon` 深色透明图标白底自动检测
@@ -29,20 +29,20 @@
   - `WindowsRecentProvider.cs`：读取 Windows 最近文件与目录
   - `ShellRevealService.cs`：打开文件夹与在资源管理器中定位原文件
 - **`src/Orbix.App`**（WPF 桌面端）
-  - `Themes/ThemeE2.xaml` 与 `ThemeManager.cs`：E 2.0 及 A–E 主题资源字典
+  - `Themes/ThemeE2.xaml` 与 `ThemeManager.cs`：固定深色 / 浅色两套动态资源字典（`ThemeManager.ApplyTheme` 将旧主题值映射为 `DARK` / `LIGHT`）
   - `Views/RadialOverlayWindow.*`：主悬浮球、放射光波、左右翼列表、顶部 4 按钮、底部 Dock
   - `Views/FilePreviewWindow.*`：400ms 悬停轻量预览窗（`OnLoad` 非锁定加载）
   - `Views/SettingsWindow.*`：macOS Sequoia 风格设置中心
   - `Assets/Orbix.png` / `Orbix.ico`：应用主图标与托盘图标
 - **`src/Orbix.Setup`**（macOS 风格图形化单文件安装器）
-  - 读取内嵌 `Payload/OrbixPayload.zip` 释放程序与 `portable.flag`，创建 `data/` 与 `cache/`，支持自定义路径、快捷方式、开机自启与注册表干净卸载项
+  - 读取内嵌 `Payload/OrbixPayload.zip` 释放程序与 `portable.flag`，创建 `data/` 与 `cache/`，支持自定义路径、快捷方式、开机自启与注册表干净卸载项；窗口固定 620×560，内置 3 页「下一步」操作引导（`GuideStep0..2`，其中第 2 页重点介绍双击固定）
 - **`tests/Orbix.Tests`**：基础单元自检
 
 ## 3. 关键技术方案与踩坑记录
 
-1. **中心球点击与拖动共存（WPF `DragMove()` 吞事件）**
-   - WPF 的 `DragMove()` 会内部消费 `WM_LBUTTONUP`，导致 `MouseLeftButtonUp` 不触发。
-   - **解法**：在 `CenterOrb_MouseLeftButtonDown` 返回后检查窗口坐标偏移量；位移 `<= 3px` 视为纯点击并直接切换 `ExpandMenu()` / `CollapseMenu()`，位移 `> 3px` 视为拖动并持久化坐标。
+1. **中心球点击、双击固定与拖动共存（WPF `DragMove()` 吞事件）**
+   - WPF 的 `DragMove()` 会内部消费 `WM_LBUTTONUP` 且阻塞事件循环，导致点击响应慢、`MouseLeftButtonUp` 不触发。
+   - **解法**：`CenterOrb_MouseLeftButtonDown` 中 `CaptureMouse()`，以 `4px` 位移阈值区分点击与拖动；点击用 `GetDoubleClickTime()`（限制 350–600ms）判定双击，双击调用 `TogglePinnedExpanded()` 切换 `_isPinnedExpanded` 并显示 `OrbPinBadge` 玻璃图钉；单击展开后若再次单击，先经 `_collapsePendingTimer` 等待双击窗口再收起，避免误判。
 
 2. **透明间隙误触发收起 & 点开即关**
    - 依赖 `Window_MouseLeave` 会因中心球与左右卡片间的透明区域导致瞬时误判。
@@ -56,8 +56,9 @@
    - `EnumWindows` 往往先遇到隐藏 helper/tooltip 窗口；且跨进程调用 `SetForegroundWindow` 容易被 Windows 前台锁拦截。
    - **解法**：过滤 `DWMWA_CLOAKED`、`WS_EX_TOOLWINDOW` 与有 `GW_OWNER` 的窗口，按窗口面积挑选真实主窗口；激活时结合 `AttachThreadInput` + `BringWindowToTop` + `SetForegroundWindow` + `SwitchToThisWindow`，失败时回退到单实例可执行路径唤醒。
 
-5. **白色背景对比度自适应**
-   - `CaptureAndBindBackdrop()` 捕获到 `BitmapSource` 后，抽样 `6×8` 像素计算平均亮度；当 `avgLum > 0.52` 时自动加深黑曜石玻璃遮罩透明度（`0xDC / 0xD4`），暗色背景保持更通透质感（`0xBA / 0xB0`）。
+5. **固定深色 / 浅色背景模式（取代实时抓屏模糊）**
+   - 旧版 `CaptureAndBindBackdrop()` 抓屏 + 48px `BlurEffect` + 亮度采样，导致面板颜色随打开位置变化、拖动后冻结且拖慢响应。
+   - **解法**：移除抓屏与模糊，`ThemeManager.ApplyTheme` 仅输出 `DARK` / `LIGHT` 两套 token（含 `GlassFillGradient`、`GlassRimGradient` 及悬停 / Toast / 搜索框 / Tooltip 等动态画刷），XAML 统一用 `DynamicResource` 绑定，配置键为 camelCase `themeId`；同时缩短展开 / hover 动画、移除 hover 阴影，并缓存最近项扫描、Explorer 窗口扫描与 VM 图标。
 
 6. **无焦距永久置顶**
    - 单靠 `Topmost="True"` 易被任务栏切换或全屏窗口压下。通过 `_topmostGuardTimer`（`1.8s`）调用 `SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)` 轻守护，确保不抢占用户焦点。
